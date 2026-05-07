@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Хоолондоо! — AI хоол сонгогч</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#FF4D1C;--ord:#FF4D1C18;--orb:#FF4D1C55;
+  --bg:#0a0a0a;--s1:#141414;--s2:#1c1c1c;--s3:#232323;
+  --br:#272727;--tx:#f0f0f0;--mu:#666;--mu2:#3a3a3a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:.5px solid var(--br);position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(14px);z-index:300}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--tx);text-decoration:none}
+.logo span{color:var(--or)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--mu);text-decoration:none;font-size:13px;transition:color .2s}
+.nav-links a:hover{color:var(--tx)}
+.nav-cta{background:var(--or);color:#fff;border:none;padding:9px 20px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.nav-cta:hover{background:#e53d0f;transform:scale(1.02)}
+
+/* HERO */
+.hero{max-width:1100px;margin:0 auto;padding:80px 48px 60px;display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ord);border:.5px solid var(--orb);color:#FF7A52;font-size:12px;font-weight:500;padding:5px 13px;border-radius:100px;margin-bottom:20px}
+.pulse-dot{width:7px;height:7px;background:var(--or);border-radius:50%;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;line-height:1.07;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 .acc{color:var(--or)}
+.hero-sub{color:var(--mu);font-size:15px;line-height:1.8;max-width:420px;margin-bottom:28px}
+.hero-btns{display:flex;gap:10px}
+.btn-p{background:var(--or);color:#fff;border:none;padding:13px 26px;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s,transform .1s}
+.btn-p:hover{background:#e53d0f;transform:scale(1.02)}
+.btn-g{background:transparent;color:var(--mu);border:.5px solid var(--br);padding:13px 20px;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.btn-g:hover{border-color:var(--mu2);color:var(--tx)}
+.hero-stats{display:flex;gap:28px;margin-top:32px;padding-top:24px;border-top:.5px solid var(--br)}
+.stat-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800}
+.stat-label{font-size:11px;color:var(--mu);margin-top:2px}
+.hero-visual{display:flex;flex-direction:column;gap:11px}
+.fc{background:var(--s1);border:.5px solid var(--br);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;animation:fA 4s ease-in-out infinite}
+.fc:nth-child(2){margin-left:18px;animation:fB 4s ease-in-out 1.3s infinite}
+.fc:nth-child(3){animation:fA 4s ease-in-out 2.6s infinite}
+@keyframes fA{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fB{0%,100%{transform:translateX(18px) translateY(0)}50%{transform:translateX(18px) translateY(-5px)}}
+.fc-em{font-size:30px}
+.fc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:2px}
+.fc-meta{font-size:11px;color:var(--mu)}
+.fc-badge{margin-left:auto;background:var(--ord);color:#FF7A52;border:.5px solid var(--orb);font-size:10px;font-weight:600;padding:3px 9px;border-radius:100px;white-space:nowrap}
+
+/* SECTION */
+.sec{max-width:1100px;margin:0 auto;padding:0 48px 72px}
+.sec-lbl{font-size:11px;color:var(--or);text-transform:uppercase;letter-spacing:.1em;font-weight:500;margin-bottom:6px}
+.sec-ttl{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:32px;line-height:1.15}
+
+/* PICKER */
+.picker-wrap{background:var(--s1);border:.5px solid var(--br);border-radius:20px;padding:30px;max-width:700px;margin:0 auto}
+.pstep{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;font-weight:500}
+.mood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
+.mb{background:var(--s2);border:.5px solid var(--br);border-radius:12px;padding:13px 8px;cursor:pointer;text-align:center;transition:all .15s;color:var(--tx)}
+.mb:hover{border-color:var(--orb);background:var(--ord)}
+.mb.active{border-color:var(--or);background:var(--ord);box-shadow:0 0 0 1px var(--orb)}
+.mi{font-size:22px;display:block;margin-bottom:4px}
+.mn{font-size:10px;color:var(--mu)}
+.filter-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px}
+.fsel{background:var(--s2);border:.5px solid var(--br);border-radius:9px;padding:10px 13px;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;width:100%;appearance:none}
+.fsel:focus{outline:none;border-color:var(--or)}
+.btn-find{width:100%;background:var(--or);color:#fff;border:none;border-radius:12px;padding:15px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.btn-find:hover{background:#e53d0f;transform:scale(1.01)}
+.result-card{margin-top:14px;background:#0e0e0e;border:.5px solid var(--br);border-radius:14px;padding:18px;display:none}
+.result-card.show{display:block;animation:sUp .35s cubic-bezier(.22,1,.36,1)}
+@keyframes sUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.res-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.res-em{font-size:42px}
+.res-name{font-family:'Syne',sans-serif;font-size:21px;font-weight:700}
+.res-meta{font-size:12px;color:var(--mu);margin-top:3px}
+.res-reason{background:var(--s2);border-radius:10px;padding:12px 14px;font-size:13px;color:#aaa;line-height:1.7;border-left:2px solid var(--or);margin-bottom:12px}
+.res-actions{display:flex;gap:9px}
+.bsm{flex:1;padding:9px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.bsm-p{background:var(--or);color:#fff;border:none}
+.bsm-p:hover{background:#e53d0f}
+.bsm-g{background:var(--s2);color:var(--mu);border:.5px solid var(--br)}
+.bsm-g:hover{border-color:#444;color:var(--tx)}
+
+/* MAP EMBED */
+.map-wrap{margin-top:12px;border-radius:12px;overflow:hidden;border:.5px solid var(--br);display:none}
+.map-wrap.show{display:block;animation:sUp .3s ease}
+.map-wrap iframe{width:100%;height:220px;border:none;display:block}
+
+/* ═══════════════════
+   FEATURES — INTERACTIVE
+═══════════════════ */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feat-card{background:var(--s1);border:.5px solid var(--br);border-radius:16px;padding:22px 18px;cursor:pointer;transition:border-color .2s,transform .15s;position:relative;overflow:hidden}
+.feat-card:hover{border-color:var(--orb);transform:translateY(-3px)}
+.feat-card.active-feat{border-color:var(--or);background:var(--ord)}
+.feat-icon{font-size:26px;margin-bottom:11px;display:block}
+.feat-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.feat-desc{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:12px}
+.feat-try-btn{display:inline-block;background:var(--or);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s}
+.feat-try-btn:hover{background:#e53d0f}
+
+/* Feature modals */
+.feat-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;align-items:center;justify-content:center;padding:24px}
+.feat-modal.open{display:flex;animation:fadeI .25s ease}
+@keyframes fadeI{from{opacity:0}to{opacity:1}}
+.feat-modal-box{background:var(--s1);border:.5px solid var(--br);border-radius:22px;padding:32px;max-width:440px;width:100%;position:relative;animation:sUp .3s ease}
+.fmb-close{position:absolute;top:16px;right:18px;background:var(--s2);border:.5px solid var(--br);color:var(--mu);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.fmb-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px}
+.fmb-sub{font-size:13px;color:var(--mu);margin-bottom:20px}
+
+/* Swipe inside modal */
+.swipe-wrap{position:relative;height:200px;margin-bottom:18px}
+.sw-card{position:absolute;width:100%;background:var(--s2);border:.5px solid var(--br);border-radius:16px;padding:24px;text-align:center;transition:all .35s cubic-bezier(.22,1,.36,1)}
+.sw-card.fl{transform:translateX(-150%) rotate(-20deg)!important;opacity:0}
+.sw-card.fr{transform:translateX(150%) rotate(20deg)!important;opacity:0}
+.sw-em{font-size:48px;display:block;margin-bottom:8px}
+.sw-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:3px}
+.sw-price{font-size:12px;color:var(--mu)}
+.swipe-btns{display:flex;justify-content:center;gap:14px}
+.swipe-btn{width:52px;height:52px;border-radius:50%;border:none;font-size:20px;cursor:pointer;transition:transform .15s;display:flex;align-items:center;justify-content:center}
+.swipe-btn:hover{transform:scale(1.12)}
+.swipe-btn.sk{background:var(--s2);border:.5px solid var(--br)}
+.swipe-btn.lk{background:var(--or)}
+
+/* Couple mode */
+.couple-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.couple-side{background:var(--s2);border:.5px solid var(--br);border-radius:12px;padding:16px}
+.couple-label{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.couple-moods{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cmb{background:var(--s3);border:.5px solid var(--br);border-radius:9px;padding:9px 6px;cursor:pointer;text-align:center;font-size:11px;color:var(--mu);transition:all .15s}
+.cmb:hover,.cmb.on{border-color:var(--or);color:var(--tx);background:var(--ord)}
+.cmb-em{display:block;font-size:18px;margin-bottom:3px}
+
+/* Food wheel */
+.wheel-wrap{text-align:center}
+.wheel-canvas{display:block;margin:0 auto 16px;border-radius:50%}
+.spin-btn{background:var(--or);color:#fff;border:none;padding:11px 28px;border-radius:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.spin-btn:hover{background:#e53d0f;transform:scale(1.03)}
+.spin-btn:disabled{background:var(--mu2);cursor:not-allowed;transform:none}
+.wheel-result{margin-top:14px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--or);min-height:26px}
+
+/* Late night / surprise */
+.late-list{display:flex;flex-direction:column;gap:9px}
+.late-item{background:var(--s2);border:.5px solid var(--br);border-radius:11px;padding:13px 15px;display:flex;align-items:center;gap:12px}
+.late-em{font-size:24px}
+.late-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:2px}
+.late-meta{font-size:12px;color:var(--mu)}
+.late-badge{margin-left:auto;background:#1a2e1a;color:#4ade80;border:.5px solid #2d4a2d;font-size:10px;font-weight:600;padding:3px 9px;border-radius:100px;white-space:nowrap}
+
+/* Surprise */
+.surprise-box{text-align:center;padding:16px 0}
+.surp-em{font-size:72px;display:block;margin-bottom:12px;animation:spin1 .5s ease}
+@keyframes spin1{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+.surp-name{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:4px}
+.surp-meta{font-size:13px;color:var(--mu)}
+
+/* ═══════════════════
+   RESTAURANT LISTING (самоуправление)
+═══════════════════ */
+.rest-section{max-width:1100px;margin:0 auto;padding:0 48px 72px}
+
+/* Self-register form */
+.self-reg{background:var(--s1);border:.5px solid var(--br);border-radius:20px;padding:28px;margin-bottom:32px}
+.sreg-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.sreg-sub{font-size:13px;color:var(--mu);margin-bottom:20px}
+.sreg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.inp-lbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;display:block}
+.inp{width:100%;background:var(--s2);border:.5px solid var(--br);border-radius:9px;padding:11px 14px;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .15s}
+.inp:focus{outline:none;border-color:var(--or)}
+.inp::placeholder{color:var(--mu2)}
+textarea.inp{resize:vertical;min-height:70px}
+
+/* Feature checkboxes */
+.feat-check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+.fck{background:var(--s2);border:.5px solid var(--br);border-radius:10px;padding:11px 12px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:8px}
+.fck:hover{border-color:var(--orb)}
+.fck.on{border-color:var(--or);background:var(--ord)}
+.fck input{display:none}
+.fck-em{font-size:16px}
+.fck-txt{font-size:12px;font-weight:500}
+.fck-check{width:16px;height:16px;border:.5px solid var(--br);border-radius:4px;margin-left:auto;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.fck.on .fck-check{background:var(--or);border-color:var(--or);color:#fff}
+
+/* Plan selection */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.plan-card{background:var(--s2);border:.5px solid var(--br);border-radius:13px;padding:18px 16px;cursor:pointer;transition:all .15s;text-align:center}
+.plan-card:hover{border-color:var(--orb)}
+.plan-card.on{border-color:var(--or);background:var(--ord)}
+.plan-card.pop{border-color:var(--orb)}
+.plan-pop-badge{display:inline-block;background:var(--or);color:#fff;font-size:10px;font-weight:600;padding:2px 9px;border-radius:100px;margin-bottom:8px}
+.plan-price{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--or);margin-bottom:3px}
+.plan-period{font-size:11px;color:var(--mu);margin-bottom:8px}
+.plan-name{font-size:13px;font-weight:600;margin-bottom:5px}
+.plan-feat{font-size:11px;color:var(--mu);line-height:1.6}
+
+/* Pay form */
+.pay-form{background:var(--s2);border:.5px solid var(--br);border-radius:16px;padding:24px;display:none}
+.pay-form.show{display:block;animation:sUp .3s ease}
+.pay-dest{background:#0e0e0e;border:.5px solid var(--br);border-radius:11px;padding:14px 16px;margin-bottom:14px}
+.pay-dest-lbl{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.pay-dest-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:2px}
+.pay-dest-acc{font-size:13px;color:var(--mu);font-family:monospace;letter-spacing:.04em}
+.pay-amount-row{display:flex;justify-content:space-between;align-items:center;background:#0e0e0e;border:.5px solid var(--br);border-radius:11px;padding:13px 16px;margin-bottom:14px}
+.pay-amt-label{font-size:13px;color:var(--mu)}
+.pay-amt-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--or)}
+.pay-btn{width:100%;background:var(--or);color:#fff;border:none;border-radius:11px;padding:14px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s;margin-top:4px}
+.pay-btn:hover{background:#e53d0f;transform:scale(1.01)}
+.pay-note-txt{font-size:11px;color:var(--mu2);text-align:center;margin-top:10px;line-height:1.6}
+
+/* ═══ PREMIUM ═══ */
+.prem-card{background:linear-gradient(135deg,#1a1008,#141414);border:.5px solid #FF4D1C44;border-radius:20px;padding:28px;display:flex;gap:28px;align-items:flex-start;margin-bottom:32px}
+.prem-badge{display:inline-flex;align-items:center;gap:6px;background:#FF4D1C22;border:.5px solid #FF4D1C55;color:#FF7A52;font-size:10px;font-weight:600;padding:4px 11px;border-radius:100px;margin-bottom:11px;letter-spacing:.04em}
+.prem-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:7px}
+.prem-desc{font-size:13px;color:var(--mu);line-height:1.7;margin-bottom:13px}
+.prem-feats{list-style:none;display:flex;flex-direction:column;gap:5px}
+.prem-feats li{font-size:13px;color:#aaa}
+.prem-feats li::before{content:'✦ ';color:var(--or);font-size:10px}
+.prem-right{text-align:center;min-width:160px}
+.prem-price{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--or);line-height:1}
+.prem-period{font-size:13px;color:var(--mu);margin-bottom:14px}
+
+/* SUCCESS OVERLAY */
+.success-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px}
+.success-overlay.show{display:flex;animation:fadeI .4s ease}
+.succ-em{font-size:72px;margin-bottom:18px;animation:bounce .6s ease}
+@keyframes bounce{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.succ-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:10px}
+.succ-title span{color:var(--or)}
+.succ-msg{color:var(--mu);font-size:15px;line-height:1.7;max-width:400px;margin-bottom:22px}
+.succ-detail{background:var(--s1);border:.5px solid var(--br);border-radius:14px;padding:18px 24px;margin-bottom:22px;text-align:left;max-width:360px;width:100%}
+.succ-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid var(--br);font-size:13px}
+.succ-row:last-child{border-bottom:none}
+.succ-rl{color:var(--mu)}
+.succ-rv{font-weight:500}
+.succ-rv.ok{color:#4ade80}
+.succ-rv.or{color:var(--or)}
+.back-btn{background:transparent;color:var(--mu);border:.5px solid var(--br);padding:11px 26px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .15s}
+.back-btn:hover{border-color:#444;color:var(--tx)}
+
+/* FOOTER */
+.footer{background:var(--s1);border-top:.5px solid var(--br);padding:60px 48px;text-align:center}
+.footer h2{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;margin-bottom:12px}
+.footer h2 span{color:var(--or)}
+.footer p{color:var(--mu);font-size:14px;margin-bottom:24px}
+.footer-bottom{margin-top:44px;padding-top:20px;border-top:.5px solid var(--br);display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin-left:auto;margin-right:auto}
+.fc2{font-size:12px;color:#2e2e2e}
+.fc2 a{color:#444;text-decoration:none}
+.fc2 a:hover{color:var(--mu)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:56px 24px 40px}
+  .hero-visual{display:none}
+  .hero h1{font-size:36px}
+  .sec,.rest-section{padding-left:24px;padding-right:24px}
+  nav{padding:14px 24px}
+  .nav-links{display:none}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-grid{grid-template-columns:1fr}
+  .sreg-grid{grid-template-columns:1fr}
+  .couple-wrap{grid-template-columns:1fr}
+  .feat-check-grid{grid-template-columns:repeat(2,1fr)}
+  .prem-card{flex-direction:column}
+  .filter-row,.mood-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .feat-grid{grid-template-columns:1fr}
+  .feat-check-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOv">
+  <div class="succ-em">🎉</div>
+  <div class="succ-title">Амжилттай <span>баталгаажлаа!</span></div>
+  <div class="succ-msg" id="succMsg"></div>
+  <div class="succ-detail" id="succDetail"></div>
+  <button class="back-btn" onclick="closeSucc()">← Нүүр хуудас руу буцах</button>
+</div>
+
+<!-- FEATURE MODALS -->
+<!-- Swipe -->
+<div class="feat-modal" id="m-swipe">
+  <div class="feat-modal-box">
+    <button class="fmb-close" onclick="closeMod('m-swipe')">✕</button>
+    <div class="fmb-title">🃏 Swipe Mode</div>
+    <div class="fmb-sub">Баруун — идэх · Зүүн — skip</div>
+    <div class="swipe-wrap" id="swWrap">
+      <div class="sw-card"><span class="sw-em">🍜</span><div class="sw-name">Ramen</div><div class="sw-price">8,000₮ · Hanamichi</div></div>
+      <div class="sw-card"><span class="sw-em">🥙</span><div class="sw-name">Shawarma</div><div class="sw-price">5,500₮ · Шаурма хаус</div></div>
+      <div class="sw-card"><span class="sw-em">🍕</span><div class="sw-name">Pizza</div><div class="sw-price">13,000₮ · Pizza de Casa</div></div>
+      <div class="sw-card"><span class="sw-em">🍲</span><div class="sw-name">Бууз + Цуй</div><div class="sw-price">6,000₮ · Гуанз</div></div>
+      <div class="sw-card"><span class="sw-em">🥩</span><div class="sw-name">Хуурсан мах</div><div class="sw-price">18,000₮ · Nomad Grill</div></div>
+      <div class="sw-card"><span class="sw-em">🍣</span><div class="sw-name">Sushi</div><div class="sw-price">22,000₮ · Sakura</div></div>
+    </div>
+    <div class="swipe-btns">
+      <button class="swipe-btn sk" onclick="doSwipe('left')">❌</button>
+      <button class="swipe-btn lk" onclick="doSwipe('right')">❤️</button>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--mu);margin-top:11px" id="sw-msg">Баруун — идэх · Зүүн — skip</p>
+  </div>
+</div>
+
+<!-- Couple -->
+<div class="feat-modal" id="m-couple">
+  <div class="feat-modal-box">
+    <button class="fmb-close" onclick="closeMod('m-couple')">✕</button>
+    <div class="fmb-title">💑 Couple Mode</div>
+    <div class="fmb-sub">Хоёр хүн mood сонгоод хамтдаа шийднэ</div>
+    <div class="couple-wrap">
+      <div class="couple-side">
+        <div class="couple-label">👤 Хүн 1</div>
+        <div class="couple-moods" id="c1">
+          <button class="cmb" onclick="setCpl(this,1,'tired')"><span class="cmb-em">😴</span>Ядарсан</button>
+          <button class="cmb" onclick="setCpl(this,1,'happy')"><span class="cmb-em">🥳</span>Баяртай</button>
+          <button class="cmb" onclick="setCpl(this,1,'cold')"><span class="cmb-em">🥶</span>Хүйтэн</button>
+          <button class="cmb" onclick="setCpl(this,1,'hungry')"><span class="cmb-em">🤤</span>Өлссөн</button>
+        </div>
+      </div>
+      <div class="couple-side">
+        <div class="couple-label">👤 Хүн 2</div>
+        <div class="couple-moods" id="c2">
+          <button class="cmb" onclick="setCpl(this,2,'tired')"><span class="cmb-em">😴</span>Ядарсан</button>
+          <button class="cmb" onclick="setCpl(this,2,'happy')"><span class="cmb-em">🥳</span>Баяртай</button>
+          <button class="cmb" onclick="setCpl(this,2,'cold')"><span class="cmb-em">🥶</span>Хүйтэн</button>
+          <button class="cmb" onclick="setCpl(this,2,'hungry')"><span class="cmb-em">🤤</span>Өлссөн</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-find" onclick="coupleFind()">✨ Хоёулангийн хоол олох</button>
+    <div id="couple-res" style="margin-top:14px;display:none;background:var(--s2);border-radius:11px;padding:14px;border-left:2px solid var(--or);font-size:14px;color:#ccc;line-height:1.7"></div>
+  </div>
+</div>
+
+<!-- Wheel -->
+<div class="feat-modal" id="m-wheel">
+  <div class="feat-modal-box" style="text-align:center">
+    <button class="fmb-close" onclick="closeMod('m-wheel')">✕</button>
+    <div class="fmb-title">🎡 Food Wheel</div>
+    <div class="fmb-sub">Эргүүлж хувь тавилан шиг сонго</div>
+    <div class="wheel-wrap">
+      <canvas id="wheelCanvas" class="wheel-canvas" width="260" height="260"></canvas>
+      <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎯 Эргүүлэх</button>
+      <div class="wheel-result" id="wheelResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Late Night -->
+<div class="feat-modal" id="m-late">
+  <div class="feat-modal-box">
+    <button class="fmb-close" onclick="closeMod('m-late')">✕</button>
+    <div class="fmb-title">🌙 Late Night Mode</div>
+    <div class="fmb-sub">Шөнийн 11-д нээлттэй газрууд — 2026</div>
+    <div class="late-list">
+      <div class="late-item"><div class="late-em">🌮</div><div><div class="late-name">Night Bites</div><div class="late-meta">Tacos · Нарний зам · Шөнийн 4 цаг хүртэл</div></div><div class="late-badge">Нээлттэй</div></div>
+      <div class="late-item"><div class="late-em">🍕</div><div><div class="late-name">Pizza de Casa</div><div class="late-meta">Pizza · Баянзүрх · 24/7</div></div><div class="late-badge">24/7</div></div>
+      <div class="late-item"><div class="late-em">🥙</div><div><div class="late-name">Шаурма Хаус</div><div class="late-meta">Shawarma · Зайсан · Шөнийн 3 цаг хүртэл</div></div><div class="late-badge">Нээлттэй</div></div>
+      <div class="late-item"><div class="late-em">🍜</div><div><div class="late-name">24H Ramen</div><div class="late-meta">Ramen · СБД · 24/7 delivery</div></div><div class="late-badge">24/7</div></div>
+      <div class="late-item"><div class="late-em">🍔</div><div><div class="late-name">MN Burger</div><div class="late-meta">Burger · Хан-Уул · Шөнийн 2 цаг хүртэл</div></div><div class="late-badge">Нээлттэй</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Surprise -->
+<div class="feat-modal" id="m-surprise">
+  <div class="feat-modal-box" style="text-align:center">
+    <button class="fmb-close" onclick="closeMod('m-surprise')">✕</button>
+    <div class="fmb-title">🎲 Surprise Me</div>
+    <div class="fmb-sub">AI санамсаргүй боловч smart сонголт</div>
+    <div class="surprise-box" id="surpriseBox">
+      <span class="surp-em" id="surp-em">🎲</span>
+      <div class="surp-name" id="surp-name">Дарж харуул!</div>
+      <div class="surp-meta" id="surp-meta">AI таны хоолыг бэлдэж байна...</div>
+    </div>
+    <button class="btn-find" onclick="doSurprise()" style="margin-top:16px">🎲 Дахиад surprise!</button>
+  </div>
+</div>
+
+<!-- Study Cafe -->
+<div class="feat-modal" id="m-study">
+  <div class="feat-modal-box">
+    <button class="fmb-close" onclick="closeMod('m-study')">✕</button>
+    <div class="fmb-title">📚 Study Cafe</div>
+    <div class="fmb-sub">Wi-fi · Тайван · Кофетой — Улаанбаатар 2026</div>
+    <div class="late-list">
+      <div class="late-item"><div class="late-em">☕</div><div><div class="late-name">Nomadic Hub</div><div class="late-meta">Coffee · СБД · Wi-fi 200mbps · 7:00–23:00</div></div><div class="late-badge" style="background:#1a1a2e;color:#818cf8;border-color:#3730a3">Wi-fi</div></div>
+      <div class="late-item"><div class="late-em">🖥️</div><div><div class="late-name">Study Room UB</div><div class="late-meta">Coffee · Баянзүрх · Хувийн өрөөтэй · 24/7</div></div><div class="late-badge" style="background:#1a1a2e;color:#818cf8;border-color:#3730a3">Quiet</div></div>
+      <div class="late-item"><div class="late-em">📖</div><div><div class="late-name">The Library Cafe</div><div class="late-meta">Coffee · Хан-Уул · Чимээгүй бүс · 8:00–22:00</div></div><div class="late-badge" style="background:#1a1a2e;color:#818cf8;border-color:#3730a3">Wi-fi</div></div>
+      <div class="late-item"><div class="late-em">💻</div><div><div class="late-name">Code & Coffee</div><div class="late-meta">Coffee · Чингэлтэй · Dev-тэй тогтмол уулзалт</div></div><div class="late-badge" style="background:#1a1a2e;color:#818cf8;border-color:#3730a3">Dev</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>Хоолондоо</span>!</a>
+  <ul class="nav-links">
+    <li><a href="#demo">Хоол олох</a></li>
+    <li><a href="#features">Feature</a></li>
+    <li><a href="#restaurants">Ресторан</a></li>
+    <li><a href="#premium">Premium</a></li>
+  </ul>
+  <a class="nav-cta" href="#demo">Хоол олж өг →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge"><div class="pulse-dot"></div> AI-powered · 2026 · Монгол хоол</div>
+    <h1>Юу идэх вэ<br>гэж бодсон уу?<br><span class="acc">Бид мэднэ.</span></h1>
+    <p class="hero-sub">Mood чинь, budget чинь, байршил чинь — AI танд яг тохирох хоолыг 3 секундэд хэлнэ.</p>
+    <div class="hero-btns">
+      <a class="btn-p" href="#demo">Хоол олж өг →</a>
+      <button class="btn-g" onclick="openMod('m-swipe')">🃏 Swipe mode</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">200+</div><div class="stat-label">Нээлттэй газар</div></div>
+      <div><div class="stat-num">8</div><div class="stat-label">Mood filter</div></div>
+      <div><div class="stat-num">3s</div><div class="stat-label">AI хариулах хугацаа</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="fc"><div class="fc-em">🍜</div><div><div class="fc-name">Ramen</div><div class="fc-meta">Hanamichi · 1.2km</div></div><div class="fc-badge">AI Pick</div></div>
+    <div class="fc"><div class="fc-em">🥙</div><div><div class="fc-name">Shawarma</div><div class="fc-meta">Шаурма хаус · 0.6km</div></div><div class="fc-badge">5,500₮</div></div>
+    <div class="fc"><div class="fc-em">🍲</div><div><div class="fc-name">Бууз + Цуй</div><div class="fc-meta">Дотоод гуанз · 0.3km</div></div><div class="fc-badge">Хямд</div></div>
+  </div>
+</div>
+
+<!-- PICKER DEMO -->
+<div class="sec" id="demo">
+  <div class="sec-lbl">AI Picker</div>
+  <div class="sec-ttl">Mood → Хоол → Газрын зураг</div>
+  <div class="picker-wrap">
+    <div class="pstep">1. Mood сонго</div>
+    <div class="mood-grid">
+      <button class="mb" onclick="selMood(this,'tired')"><span class="mi">😴</span><span class="mn">Ядарсан</span></button>
+      <button class="mb" onclick="selMood(this,'happy')"><span class="mi">🥳</span><span class="mn">Баяртай</span></button>
+      <button class="mb" onclick="selMood(this,'cold')"><span class="mi">🥶</span><span class="mn">Хүйтэн</span></button>
+      <button class="mb" onclick="selMood(this,'hungry')"><span class="mi">🤤</span><span class="mn">Маш өлссөн</span></button>
+      <button class="mb" onclick="selMood(this,'broke')"><span class="mi">💸</span><span class="mn">Хямд зүйл</span></button>
+      <button class="mb" onclick="selMood(this,'latenight')"><span class="mi">🌙</span><span class="mn">Шөнийн</span></button>
+      <button class="mb" onclick="selMood(this,'spicy')"><span class="mi">🌶️</span><span class="mn">Халуун</span></button>
+      <button class="mb" onclick="selMood(this,'surprise')"><span class="mi">🎲</span><span class="mn">Surprise</span></button>
+    </div>
+    <div class="pstep">2. Нөхцөл</div>
+    <div class="filter-row">
+      <select class="fsel" id="budget"><option value="cheap">💰 5,000₮-д</option><option value="mid">💰 10,000₮-д</option><option value="high">💰 20,000₮-д</option><option value="any">💰 Санаа алга</option></select>
+      <select class="fsel" id="grp"><option value="solo">👤 Ганцаараа</option><option value="couple">👫 Хоёр хүн</option><option value="group">👥 Бүлэгтэй</option></select>
+      <select class="fsel" id="loc"><option value="center">📍 Төв</option><option value="zaisan">📍 Зайсан</option><option value="bayanzurkh">📍 Баянзүрх</option><option value="any">📍 Хамаагүй</option></select>
+    </div>
+    <button class="btn-find" onclick="findFood()">✨ Хоол олж өг</button>
+    <div class="result-card" id="result">
+      <div class="res-top"><div class="res-em" id="res-em">🍜</div><div><div class="res-name" id="res-name"></div><div class="res-meta" id="res-meta"></div></div></div>
+      <div class="res-reason" id="res-reason"></div>
+      <div class="res-actions">
+        <button class="bsm bsm-p" onclick="findFood()">Өөр зүйл харуул</button>
+        <button class="bsm bsm-g" id="map-toggle-btn" onclick="toggleMap()">📍 Газрын зураг харах</button>
+      </div>
+      <div class="map-wrap" id="mapWrap">
+        <iframe id="mapFrame" src="" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="sec" id="features">
+  <div class="sec-lbl">Feature-үүд</div>
+  <div class="sec-ttl">Дарж туршаарай</div>
+  <div class="feat-grid">
+    <div class="feat-card" onclick="openMod('m-swipe')">
+      <span class="feat-icon">🃏</span>
+      <div class="feat-title">Tinder-style Swipe</div>
+      <div class="feat-desc">Зүүн бол skip, баруун бол идэх. Хоол сонгох хамгийн хөгжилтэй арга.</div>
+      <button class="feat-try-btn">Туршиж үзэх →</button>
+    </div>
+    <div class="feat-card" onclick="openMod('m-surprise')">
+      <span class="feat-icon">🎲</span>
+      <div class="feat-title">Surprise Me</div>
+      <div class="feat-desc">Шийдвэр гаргах залхуу? AI санамсаргүй боловч smart сонголт хийнэ.</div>
+      <button class="feat-try-btn">Туршиж үзэх →</button>
+    </div>
+    <div class="feat-card" onclick="openMod('m-couple')">
+      <span class="feat-icon">💑</span>
+      <div class="feat-title">Couple Mode</div>
+      <div class="feat-desc">Хоёр хүн хоёр өөр mood — нэг дундын хоол AI олно. Маргаан дуусна.</div>
+      <button class="feat-try-btn">Туршиж үзэх →</button>
+    </div>
+    <div class="feat-card" onclick="openMod('m-late')">
+      <span class="feat-icon">🌙</span>
+      <div class="feat-title">Late Night Mode</div>
+      <div class="feat-desc">Шөнийн 11-д нээлттэй, delivery-тэй газрууд тусгай filter-тэй.</div>
+      <button class="feat-try-btn">Туршиж үзэх →</button>
+    </div>
+    <div class="feat-card" onclick="openMod('m-study')">
+      <span class="feat-icon">📚</span>
+      <div class="feat-title">Study Cafe</div>
+      <div class="feat-desc">Wi-fi, тайван, кофетой — ойролцоох study cafe хайх filter.</div>
+      <button class="feat-try-btn">Туршиж үзэх →</button>
+    </div>
+    <div class="feat-card" onclick="openMod('m-wheel')">
+      <span class="feat-icon">🎡</span>
+      <div class="feat-title">Food Wheel</div>
+      <div class="feat-desc">AI-generated хоолны дугуй — эргүүлж, хувь тавилан шиг сонго.</div>
+      <button class="feat-try-btn">Эргүүлэх →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESTAURANT SELF-REGISTER -->
+<div class="rest-section" id="restaurants">
+  <div class="sec-lbl">Ресторануудад</div>
+  <div class="sec-ttl">Хоолондоо!-д нэгдэх</div>
+
+  <div class="self-reg">
+    <div class="sreg-title">Байгууллагын мэдээлэл оруулах</div>
+    <div class="sreg-sub">Доорх мэдээллийг бөглөнө үү — бид тантай холбогдоно</div>
+    <div class="sreg-grid">
+      <div>
+        <label class="inp-lbl">Байгууллагын нэр *</label>
+        <input class="inp" id="rname" type="text" placeholder="жишээ: Hanamichi Ramen"/>
+      </div>
+      <div>
+        <label class="inp-lbl">Хоолны төрөл *</label>
+        <input class="inp" id="rtype" type="text" placeholder="жишээ: Ramen, Udon, Японы хоол"/>
+      </div>
+      <div>
+        <label class="inp-lbl">Байршил *</label>
+        <input class="inp" id="rloc" type="text" placeholder="жишээ: СБД 1-р хороо, Нарний зам"/>
+      </div>
+      <div>
+        <label class="inp-lbl">Утасны дугаар *</label>
+        <input class="inp" id="rphone" type="tel" placeholder="9900 0000"/>
+      </div>
+      <div>
+        <label class="inp-lbl">Нэмэлт тайлбар</label>
+        <textarea class="inp" id="rdesc" placeholder="Ресторанаа товч танилцуулна уу..."></textarea>
+      </div>
+      <div>
+        <label class="inp-lbl">Дансны дугаар *</label>
+        <input class="inp" id="racc" type="text" placeholder="9010 1234 (Голомт банк)"/>
+      </div>
+    </div>
+
+    <div class="sec-lbl" style="margin-bottom:10px">Нэмэлт feature-үүд сонгох</div>
+    <div class="feat-check-grid" id="featChecks">
+      <label class="fck" onclick="togFeat(this)"><span class="fck-em">⭐</span><span class="fck-txt">TOP-д гарах</span><span class="fck-check"></span></label>
+      <label class="fck" onclick="togFeat(this)"><span class="fck-em">🏷️</span><span class="fck-txt">"Шинэ" badge</span><span class="fck-check"></span></label>
+      <label class="fck" onclick="togFeat(this)"><span class="fck-em">📍</span><span class="fck-txt">Газрын зураг</span><span class="fck-check"></span></label>
+      <label class="fck" onclick="togFeat(this)"><span class="fck-em">🌙</span><span class="fck-txt">Late night filter</span><span class="fck-check"></span></label>
+      <label class="fck" onclick="togFeat(this)"><span class="fck-em">🚀</span><span class="fck-txt">Delivery badge</span><span class="fck-check"></span></label>
+      <label class="fck" onclick="togFeat(this)"><span class="fck-em">📸</span><span class="fck-txt">Зураг gallery</span><span class="fck-check"></span></label>
+    </div>
+
+    <div class="sec-lbl" style="margin-bottom:12px">Багц сонгох</div>
+    <div class="plan-grid">
+      <div class="plan-card" onclick="selPlan(this,'Starter','4,900₮')">
+        <div class="plan-price">4,900₮</div>
+        <div class="plan-period">/ сар</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-feat">Үндсэн жагсаалт<br>Байршил харуулах<br>Утасны дугаар</div>
+      </div>
+      <div class="plan-card pop" onclick="selPlan(this,'Growth','9,900₮')">
+        <div class="plan-pop-badge">⭐ Алдартай</div>
+        <div class="plan-price">9,900₮</div>
+        <div class="plan-period">/ сар</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-feat">TOP-д гарах<br>Бүх badge-үүд<br>Газрын зураг<br>Late night filter</div>
+      </div>
+      <div class="plan-card" onclick="selPlan(this,'Pro','19,900₮')">
+        <div class="plan-price">19,900₮</div>
+        <div class="plan-period">/ сар</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-feat">Бүгд багтсан<br>Зураг gallery<br>Analytics dashboard<br>Тусгайлсан дэмжлэг</div>
+      </div>
+    </div>
+
+    <button class="btn-p" style="width:100%;font-size:15px;padding:14px" onclick="showRestPayForm()">Үргэлжлүүлэх → Төлбөр шилжүүлэх</button>
+
+    <!-- Restaurant pay form -->
+    <div class="pay-form" id="restPayForm" style="margin-top:18px">
+      <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px">Ресторан бүртгэл — Төлбөр</div>
+      <div style="font-size:13px;color:var(--mu);margin-bottom:16px" id="restPaySub">Доорх дансанд шилжүүлнэ үү</div>
+      <div class="pay-dest">
+        <div class="pay-dest-lbl">Хүлээн авагч</div>
+        <div class="pay-dest-name">Хоолондоо! — Байгууллагын бүртгэл</div>
+        <div class="pay-dest-acc">Данс: 5500 1234 · Голомт банк · Хоолондоо ХХК</div>
+      </div>
+      <div class="pay-amount-row">
+        <span class="pay-amt-label">Төлбөрийн дүн</span>
+        <span class="pay-amt-val" id="restPayAmt">9,900₮</span>
+      </div>
+      <label class="inp-lbl">Таны утасны дугаар</label>
+      <input class="inp" id="restPhone" type="tel" placeholder="9900 0000" maxlength="8" style="margin-bottom:10px"/>
+      <button class="pay-btn" onclick="submitRestPay()">✓ Баталгаажуулах</button>
+      <div class="pay-note-txt">⚠️ Баталгаажуулсны дараа дээрх дансанд гараар шилжүүлнэ үү.<br>24 цагийн дотор манай баг тантай холбогдоно.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PREMIUM -->
+<div class="rest-section" id="premium">
+  <div class="sec-lbl">Premium</div>
+  <div class="sec-ttl">Хэрэглэгчдэд зориулсан</div>
+
+  <div class="prem-card">
+    <div style="flex:1">
+      <div class="prem-badge">⭐ PREMIUM ХЭРЭГЛЭГЧ</div>
+      <div class="prem-title">Premium гишүүнчлэл</div>
+      <div class="prem-desc">Хоолондоо!-г бүрэн дүүрэн ашиглахыг хүсэж байна уу?</div>
+      <ul class="prem-feats">
+        <li>Calorie & nutrition tracker</li>
+        <li>AI personalized хоолны долоо хоногийн план</li>
+        <li>Хязгааргүй swipe & food wheel</li>
+        <li>Хоолны түүх & дуртай жагсаалт хадгалах</li>
+        <li>Зар харагдахгүй (ad-free)</li>
+        <li>Late night exclusive газрууд</li>
+      </ul>
+    </div>
+    <div class="prem-right">
+      <div class="prem-price">9,900₮</div>
+      <div class="prem-period">/ сар</div>
+      <button class="btn-p" style="width:100%;font-size:14px;padding:11px" onclick="showPremForm()">Premium авах</button>
+      <p style="font-size:11px;color:var(--mu);margin-top:9px">Дурын үед цуцлах боломжтой</p>
+    </div>
+  </div>
+
+  <!-- Premium pay form -->
+  <div class="pay-form" id="premPayForm">
+    <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px">Premium — Төлбөр шилжүүлэх</div>
+    <div style="font-size:13px;color:var(--mu);margin-bottom:16px">Сарын 9,900₮ · Дурын үед цуцлах боломжтой</div>
+    <div class="pay-dest">
+      <div class="pay-dest-lbl">Хүлээн авагч</div>
+      <div class="pay-dest-name">Хоолондоо! — Premium</div>
+      <div class="pay-dest-acc">Данс: 5500 1234 · Голомт банк · Хоолондоо ХХК</div>
+    </div>
+    <div class="pay-amount-row">
+      <span class="pay-amt-label">Нийт дүн</span>
+      <span class="pay-amt-val">9,900₮</span>
+    </div>
+    <label class="inp-lbl">Таны утасны дугаар</label>
+    <input class="inp" id="premPhone" type="tel" placeholder="9900 0000" maxlength="8" style="margin-bottom:10px"/>
+    <label class="inp-lbl">Нэр (заавал биш)</label>
+    <input class="inp" id="premName" type="text" placeholder="Таны нэр" style="margin-bottom:10px"/>
+    <button class="pay-btn" onclick="submitPremPay()">✓ Premium идэвхжүүлэх</button>
+    <div class="pay-note-txt">⚠️ Шилжүүлсний дараа 24 цагийн дотор таны бүртгэл идэвхжинэ.<br>Асуулт байвал: хоолондоо.mn@gmail.com</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <h2>Монголын хоолны<br>шийдвэр — <span>AI-аар</span></h2>
+  <p>Хамгийн түрүүлж эхэлсэн хүн зах зээлийг авна.</p>
+  <a class="btn-p" href="#demo">Одоо туршиж үзэх →</a>
+  <div class="footer-bottom">
+    <span class="fc2">© 2026 Хоолондоо!</span>
+    <span class="fc2">Made by <a href="#">xchlq</a></span>
+  </div>
+</div>
+
+<script>
+/* ══ FOOD DB ══ */
+const FOODS=[
+  {emoji:'🍜',name:'Ramen',meta:'Hanamichi · СБД · 8,000₮',reason:'Халуун шөл — сэтгэл тайвшруулна. 2026-д хамгийн их хайгдаж буй хоол!',q:'Hanamichi+Ramen+Ulaanbaatar'},
+  {emoji:'🥙',name:'Shawarma',meta:'Шаурма хаус · Зайсан · 5,500₮',reason:'Хурдан, дүүрэн, хямд. Улаанбаатарт хамгийн алдартай street food.',q:'Shawarma+Zaisan+Ulaanbaatar'},
+  {emoji:'🍕',name:'Pizza',meta:'Pizza de Casa · Баянзүрх · 13,000₮',reason:'Найзуудтайгаа хамт celebration хоол. Шөнийн 12 хүртэл нээлттэй!',q:'Pizza+de+Casa+Ulaanbaatar'},
+  {emoji:'🍲',name:'Бууз + Цуй',meta:'Дотоод гуанз · Төв · 6,000₮',reason:'Монгол классик. Хүйтэн өдөр бууз + халуун цуй — дулаацуулна.',q:'Buuz+Ulaanbaatar+Mongolia'},
+  {emoji:'🥩',name:'Хуурсан мах',meta:'Nomad Grill · Хан-Уул · 18,000₮',reason:'Маш өлссөн болохоор хүнд тэжээллэг хоол хэрэгтэй. 100% цатгана.',q:'Nomad+Grill+Ulaanbaatar'},
+  {emoji:'🍣',name:'Sushi',meta:'Sakura · СБД · 22,000₮',reason:'Японы authentic sushi. Баяртай өдрийн хамгийн сайн сонголт!',q:'Sushi+Ulaanbaatar'},
+  {emoji:'🌮',name:'Tacos',meta:'Night Bites · Нарний зам · 7,000₮',reason:'Шөнийн хоол дуртай болохоор tacos perfect. Шөнийн 4 цаг хүртэл!',q:'Tacos+Ulaanbaatar'},
+  {emoji:'🇰🇷',name:'Korean BBQ',meta:'Seoul Kitchen · Чингэлтэй · 25,000₮',reason:'K-food тренд — 2026-д Монголд хамгийн хурдан өсөж буй хоолны стиль.',q:'Korean+BBQ+Ulaanbaatar'},
+  {emoji:'🥗',name:'Healthy Bowl',meta:'Green Spoon · Зайсан · 12,000₮',reason:'Эрүүл, хөнгөн, амттай. Calorie тооцдог хүмүүст ideal.',q:'Healthy+food+Ulaanbaatar'},
+  {emoji:'🍔',name:'Burger',meta:'MN Burger · Хан-Уул · 9,500₮',reason:'Классик burger — хоол сонгоход ядарсан үед always safe choice.',q:'Burger+Ulaanbaatar'},
+];
+const MOOD_FOOD={
+  tired:[0,3,9],happy:[2,5,7],cold:[3,0,4],hungry:[4,3,9],
+  broke:[1,3,9],latenight:[6,2,9],spicy:[7,0,1],surprise:null
+};
+
+let curMood=null, mapVisible=false, curFood=null;
+
+function selMood(el,mood){
+  document.querySelectorAll('.mb').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); curMood=mood;
+}
+
+function findFood(){
+  let pool;
+  if(!curMood||curMood==='surprise') pool=[...FOODS];
+  else pool=MOOD_FOOD[curMood].map(i=>FOODS[i]);
+  curFood=pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById('res-em').textContent=curFood.emoji;
+  document.getElementById('res-name').textContent=curFood.name;
+  document.getElementById('res-meta').textContent=curFood.meta;
+  document.getElementById('res-reason').textContent=curFood.reason;
+  const card=document.getElementById('result');
+  card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+  mapVisible=false;
+  document.getElementById('mapWrap').classList.remove('show');
+  document.getElementById('map-toggle-btn').textContent='📍 Газрын зураг харах';
+}
+
+function toggleMap(){
+  if(!curFood)return;
+  const wrap=document.getElementById('mapWrap');
+  if(!mapVisible){
+    const q=encodeURIComponent(curFood.q);
+    document.getElementById('mapFrame').src=`https://www.google.com/maps/embed/v1/search?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=${q}`;
+    wrap.classList.add('show');
+    document.getElementById('map-toggle-btn').textContent='📍 Газрын зургыг хаах';
+    mapVisible=true;
+  } else {
+    wrap.classList.remove('show');
+    document.getElementById('map-toggle-btn').textContent='📍 Газрын зураг харах';
+    mapVisible=false;
+  }
+}
+
+/* ══ MODALS ══ */
+function openMod(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+  if(id==='m-wheel') drawWheel();
+  if(id==='m-surprise') doSurprise();
+}
+function closeMod(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.feat-modal').forEach(m=>{
+  m.addEventListener('click',function(e){if(e.target===this)closeMod(this.id)});
+});
+
+/* ══ SWIPE ══ */
+function initSw(){
+  const cards=[...document.querySelectorAll('#swWrap .sw-card')];
+  cards.forEach((c,i)=>{c.style.zIndex=cards.length-i;if(i>0)c.style.transform=`translateY(${i*7}px) scale(${1-i*0.03})`;});
+}
+initSw();
+function doSwipe(dir){
+  const cards=[...document.querySelectorAll('#swWrap .sw-card')].filter(c=>!c.dataset.gone);
+  if(!cards.length){document.getElementById('sw-msg').textContent='🎉 Бүгдийг харлаа!';setTimeout(resetSw,1200);return;}
+  const top=cards[0];
+  top.classList.add(dir==='left'?'fl':'fr');
+  document.getElementById('sw-msg').textContent=dir==='right'?'❤️ '+top.querySelector('.sw-name').textContent+' — сайн сонголт!':'❌ Skip...';
+  setTimeout(()=>{
+    top.dataset.gone='1'; top.style.display='none';
+    const rem=[...document.querySelectorAll('#swWrap .sw-card')].filter(c=>!c.dataset.gone);
+    rem.forEach((c,i)=>{c.style.zIndex=rem.length-i;c.style.transform=i===0?'none':`translateY(${i*7}px) scale(${1-i*0.03})`;});
+  },360);
+}
+function resetSw(){
+  document.querySelectorAll('#swWrap .sw-card').forEach((c,i)=>{
+    delete c.dataset.gone;c.classList.remove('fl','fr');c.style.display='';
+    c.style.zIndex=10-i;c.style.transform=i===0?'none':`translateY(${i*7}px) scale(${1-i*0.03})`;
+  });
+  document.getElementById('sw-msg').textContent='Баруун — идэх · Зүүн — skip';
+}
+
+/* ══ COUPLE ══ */
+let cpl={1:null,2:null};
+function setCpl(el,num,mood){
+  document.querySelectorAll(`#c${num} .cmb`).forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); cpl[num]=mood;
+}
+const COUPLE_MAP={
+  'tired-tired':{emoji:'🍲',name:'Бууз + Цуй',r:'Хоёулаа ядарсан — дулаан, энгийн хоол. Маргаан дуусч хоолоо идэж болно 😄'},
+  'tired-happy':{emoji:'🍕',name:'Pizza',r:'Нэг ядарсан, нэг баяртай — pizza хоёуланд тохирно. Split-лэж идэх хамгийн сайн!'},
+  'happy-tired':{emoji:'🍕',name:'Pizza',r:'Нэг баяртай, нэг ядарсан — pizza хоёуланд тохирно. Split-лэж идэх хамгийн сайн!'},
+  'happy-happy':{emoji:'🥩',name:'Korean BBQ',r:'Хоёулаа баяртай — party вibe! Korean BBQ хоёулаа хамт идэхэд perfect.'},
+  'cold-cold':{emoji:'🍜',name:'Ramen',r:'Хоёулаа хүйтэн — халуун ramen 100% зөв сонголт. Дулаацаарай!'},
+  'hungry-hungry':{emoji:'🥩',name:'Хуурсан мах',r:'Хоёулаа маш өлссөн — хуурсан мах. Хоёулаа цадах хүртэл идэж болно!'},
+  'broke-broke':{emoji:'🥙',name:'Shawarma',r:'Хоёулаа хямд сонгоход shawarma 2 ширхэг 11,000₮-д. Зөв шийдвэр!'},
+};
+function coupleFind(){
+  if(!cpl[1]||!cpl[2]){alert('Хоёулаа mood сонгоно уу!');return;}
+  const key=cpl[1]+'-'+cpl[2];
+  const res=COUPLE_MAP[key]||{emoji:'🍽️',name:'Shared Platter',r:'Өөр өөр mood байвал shared platter хамгийн сайн — хоёулаа дуртай зүйлээ авна!'};
+  const div=document.getElementById('couple-res');
+  div.style.display='block';
+  div.innerHTML=`<div style="font-size:32px;margin-bottom:8px">${res.emoji}</div><strong style="font-family:Syne,sans-serif;font-size:16px">${res.name}</strong><br><span style="font-size:13px">${res.r}</span>`;
+}
+
+/* ══ WHEEL ══ */
+const wheelItems=['🍜 Ramen','🥙 Shawarma','🍕 Pizza','🍲 Бууз','🥩 Мах','🍣 Sushi','🌮 Tacos','🇰🇷 K-BBQ','🥗 Bowl','🍔 Burger'];
+const wheelColors=['#FF4D1C','#FF6B35','#E53D0F','#FF7A52','#CC3D17','#FF5733','#E8421A','#FF6040','#D43A14','#FF4520'];
+let spinning=false, currentAngle=0;
+function drawWheel(angle=0){
+  const c=document.getElementById('wheelCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const cx=130,cy=130,r=118,n=wheelItems.length;
+  const arc=2*Math.PI/n;
+  ctx.clearRect(0,0,260,260);
+  for(let i=0;i<n;i++){
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,angle+arc*i,angle+arc*(i+1));
+    ctx.closePath();ctx.fillStyle=wheelColors[i];ctx.fill();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle+arc*i+arc/2);
+    ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 11px DM Sans,sans-serif';
+    ctx.fillText(wheelItems[i],r-6,4);ctx.restore();
+  }
+  // pointer
+  ctx.beginPath();ctx.moveTo(cx+r-4,cy);ctx.lineTo(cx+r+14,cy-7);ctx.lineTo(cx+r+14,cy+7);
+  ctx.closePath();ctx.fillStyle='#fff';ctx.fill();
+  // center
+  ctx.beginPath();ctx.arc(cx,cy,14,0,2*Math.PI);ctx.fillStyle='#0a0a0a';ctx.fill();
+}
+function spinWheel(){
+  if(spinning)return;
+  spinning=true;
+  document.getElementById('spinBtn').disabled=true;
+  document.getElementById('wheelResult').textContent='';
+  const totalSpins=360*5+Math.random()*360;
+  const duration=3500;
+  const start=performance.now();
+  const startAngle=currentAngle;
+  function animate(now){
+    const elapsed=now-start;
+    const progress=Math.min(elapsed/duration,1);
+    const ease=1-Math.pow(1-progress,4);
+    const angle=startAngle+(totalSpins*Math.PI/180)*ease;
+    drawWheel(angle);
+    if(progress<1){requestAnimationFrame(animate);}
+    else{
+      currentAngle=angle%(2*Math.PI);
+      spinning=false;
+      document.getElementById('spinBtn').disabled=false;
+      const arc=2*Math.PI/wheelItems.length;
+      const normalized=(2*Math.PI-currentAngle%(2*Math.PI))%(2*Math.PI);
+      const idx=Math.floor(normalized/arc)%wheelItems.length;
+      document.getElementById('wheelResult').textContent='🎯 '+wheelItems[idx]+'!';
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+/* ══ SURPRISE ══ */
+function doSurprise(){
+  const f=FOODS[Math.floor(Math.random()*FOODS.length)];
+  document.getElementById('surp-em').textContent=f.emoji;
+  document.getElementById('surp-name').textContent=f.name;
+  document.getElementById('surp-meta').textContent=f.meta;
+  const box=document.getElementById('surpriseBox');
+  box.style.animation='none';void box.offsetWidth;box.style.animation='';
+}
+
+/* ══ RESTAURANT PLAN SELECTION ══ */
+let selPlanName='Growth', selPlanPrice='9,900₮';
+function selPlan(el,name,price){
+  document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); selPlanName=name; selPlanPrice=price;
+}
+
+function togFeat(el){el.classList.toggle('on');}
+
+function showRestPayForm(){
+  const rname=document.getElementById('rname').value.trim();
+  const rphone=document.getElementById('rphone').value.trim();
+  const racc=document.getElementById('racc').value.trim();
+  if(!rname||!rphone||!racc){alert('Байгууллагын нэр, утас, данс заавал оруулна уу!');return;}
+  document.getElementById('restPaySub').textContent=rname+' · '+selPlanName+' багц';
+  document.getElementById('restPayAmt').textContent=selPlanPrice;
+  const form=document.getElementById('restPayForm');
+  form.classList.add('show');
+  form.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function submitRestPay(){
+  const ph=document.getElementById('restPhone').value.trim();
+  if(!ph||ph.length<8){alert('Утасны дугаараа зөв оруулна уу!');return;}
+  const rname=document.getElementById('rname').value.trim();
+  showSucc(
+    '🏪 '+rname+' — бүртгэл баталгаажлаа!',
+    'Манай баг 24 цагийн дотор тантай холбогдоно. Данс руу шилжүүлэхэд тусгайлсан зааврыг илгээнэ.',
+    [{l:'Байгууллага',v:rname},{l:'Багц',v:selPlanName},{l:'Дүн',v:selPlanPrice,cls:'or'},{l:'Утас',v:ph},{l:'Төлөв',v:'Баталгаажсан ✓',cls:'ok'}]
+  );
+}
+
+function showPremForm(){
+  const form=document.getElementById('premPayForm');
+  form.classList.add('show');
+  form.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function submitPremPay(){
+  const ph=document.getElementById('premPhone').value.trim();
+  if(!ph||ph.length<8){alert('Утасны дугаараа зөв оруулна уу!');return;}
+  const nm=document.getElementById('premName').value.trim()||'Хэрэглэгч';
+  showSucc(
+    'Premium идэвхжлаа! ⭐',
+    nm+', таны Premium гишүүнчлэл баталгаажлаа. 24 цагийн дотор бүрэн идэвхтэй болно.',
+    [{l:'Нэр',v:nm},{l:'Багц',v:'Premium'},{l:'Дүн',v:'9,900₮/сар',cls:'or'},{l:'Утас',v:ph},{l:'Төлөв',v:'Идэвхтэй ✓',cls:'ok'}]
+  );
+}
+
+function showSucc(title,msg,rows){
+  document.querySelector('.succ-title').innerHTML=title.replace('!','! ');
+  document.querySelector('.succ-title').innerHTML=title;
+  document.getElementById('succMsg').textContent=msg;
+  document.getElementById('succDetail').innerHTML=rows.map(r=>`<div class="succ-row"><span class="succ-rl">${r.l}</span><span class="succ-rv ${r.cls||''}">${r.v}</span></div>`).join('');
+  document.getElementById('successOv').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeSucc(){
+  document.getElementById('successOv').classList.remove('show');
+  document.body.style.overflow='';
+}
+</script>
+</body>
+</html>
